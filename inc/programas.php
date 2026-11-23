@@ -67,6 +67,38 @@ function ca3_program_color( $post_id ) {
 }
 
 /**
+ * Cores para o rótulo "Ação" e o ">" do caminho (contraste com a capa).
+ */
+function ca3_program_accent_options() {
+	return array(
+		'vermelho'     => __( 'Vermelho', 'cidade-ativa-3' ),
+		'verde-escuro' => __( 'Verde-escuro (cor do texto)', 'cidade-ativa-3' ),
+		'branco'       => __( 'Branco', 'cidade-ativa-3' ),
+		'azul-escuro'  => __( 'Azul-escuro', 'cidade-ativa-3' ),
+		'laranja'      => __( 'Laranja', 'cidade-ativa-3' ),
+		'rosa'         => __( 'Rosa', 'cidade-ativa-3' ),
+		'verde'        => __( 'Verde', 'cidade-ativa-3' ),
+		'amarelo'      => __( 'Amarelo', 'cidade-ativa-3' ),
+	);
+}
+
+/**
+ * Cor do "Ação" e do ">": a escolhida na página ou, se vazia e a página usa a
+ * cor do programa, a escolhida no programa. Vazio = padrão (vermelho, no CSS).
+ */
+function ca3_program_accent( $post_id ) {
+	$options = ca3_program_accent_options();
+	$accent  = ca3_program_field( $post_id, 'accent' );
+
+	if ( ! isset( $options[ $accent ] ) && ! ca3_program_field( $post_id, 'color' ) ) {
+		$root   = ca3_program_root( $post_id );
+		$accent = $root !== (int) $post_id ? ca3_program_field( $root, 'accent' ) : '';
+	}
+
+	return isset( $options[ $accent ] ) ? $accent : '';
+}
+
+/**
  * Título com a parte final em negrito (Figma: "Olhe o **Degrau**").
  * A parte em negrito vem do campo "Parte do nome em negrito" ou, se vazio,
  * é a última palavra.

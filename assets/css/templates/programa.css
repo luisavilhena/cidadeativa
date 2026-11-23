@@ -48,7 +48,7 @@
 
 .c-programa__breadcrumb-sep {
 	margin-inline: 4px;
-	color: var(--color-vermelho);
+	color: var(--programa-accent, var(--color-vermelho));
 }
 
 /* Título sempre 100px abaixo do caminho (60px + o gap de 40px do bloco) */
@@ -62,8 +62,18 @@
 	font-size: 16px;
 	font-weight: var(--font-weight-semibold);
 	line-height: var(--line-body);
-	color: var(--color-vermelho);
+	color: var(--programa-accent, var(--color-vermelho));
 }
+
+/* Cor do "Ação" e do ">" escolhida na página (campo "Cor do rótulo…") */
+.has-accent-vermelho     { --programa-accent: var(--color-vermelho); }
+.has-accent-verde-escuro { --programa-accent: var(--color-verde-escuro); }
+.has-accent-branco       { --programa-accent: var(--color-branco); }
+.has-accent-azul-escuro  { --programa-accent: var(--color-azul-escuro); }
+.has-accent-laranja      { --programa-accent: var(--color-laranja); }
+.has-accent-rosa         { --programa-accent: var(--color-rosa); }
+.has-accent-verde        { --programa-accent: var(--color-verde); }
+.has-accent-amarelo      { --programa-accent: var(--color-amarelo); }
 
 .c-programa__title {
 	max-width: 560px;
@@ -140,6 +150,12 @@
 	margin-top: 62px;
 	padding-top: 62px;
 	border-top: 2px solid var(--program-accent);
+}
+
+/* Linha de 2px sempre no fim de ações/produtos/eixos, na largura dos blocos */
+.c-programa__blocks {
+	padding-bottom: 62px;
+	border-bottom: 2px solid var(--program-accent);
 }
 
 .c-programa__quote {
@@ -259,6 +275,10 @@
 	.c-programa__column > * + * {
 		margin-top: 32px;
 		padding-top: 32px;
+	}
+
+	.c-programa__blocks {
+		padding-bottom: 32px;
 	}
 
 	.c-programa__links {

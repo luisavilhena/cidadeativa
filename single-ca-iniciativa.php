@@ -13,6 +13,7 @@ while ( have_posts() ) :
 
 	$post_id    = get_the_ID();
 	$color      = ca3_program_color( $post_id );
+	$accent     = ca3_program_accent( $post_id );
 	$data       = ca3_program_cover_data( $post_id );
 	$quote      = ca3_program_field( $post_id, 'quote' );
 	$side_text  = ca3_program_field( $post_id, 'side_text' );
@@ -24,7 +25,7 @@ while ( have_posts() ) :
 	$crumb_url  = ca3_program_text( 'breadcrumb_url' );
 	$ancestors  = array_reverse( get_post_ancestors( $post_id ) );
 	?>
-	<article class="c-programa has-program-<?php echo esc_attr( $color ); ?>">
+	<article class="c-programa has-program-<?php echo esc_attr( $color ); ?><?php echo $accent ? ' has-accent-' . esc_attr( $accent ) : ''; ?>">
 		<header class="c-programa__cover">
 			<div class="c-programa__info">
 				<p class="c-programa__breadcrumb">
@@ -73,21 +74,22 @@ while ( have_posts() ) :
 
 		<?php $has_content = '' !== trim( get_the_content() ); ?>
 
-		<?php // Ordem: capa → eixos, produtos e ações → citação e texto. ?>
+		<?php // Ordem: capa → ações, produtos e eixos → citação e texto. ?>
 		<?php if ( $axes || $products || $downloads || $actions ) : ?>
-			<?php // Eixos, produtos e ações: alinhados à esquerda, separados por linha de 2px na cor da página. ?>
+			<?php // Ações, produtos e eixos: alinhados à esquerda, separados por linha de 2px na cor da página; linha da largura dos blocos no fim. ?>
 			<div class="l-container">
 				<div class="c-programa__blocks">
-					<?php if ( $axes ) : ?>
-						<section class="c-programa__block">
-							<h2 class="c-programa__block-title"><?php echo esc_html( ca3_program_text( 'axes_title' ) ); ?></h2>
-							<ul class="c-programa__axes">
-								<?php foreach ( $axes as $axis ) : ?>
-									<li class="c-programa__axis">
-										<span class="c-programa__axis-name"><?php echo esc_html( get_the_title( $axis ) ); ?></span>
-										<?php if ( has_excerpt( $axis ) ) : ?>
-											<span class="c-programa__axis-text"><?php echo esc_html( trim( get_the_excerpt( $axis ) ) ); ?></span>
-										<?php endif; ?>
+					<?php if ( $actions ) : ?>
+						<?php // Ações da Iniciativa: grade de 2 colunas. ?>
+						<section class="c-programa__block c-programa__actions">
+							<h2 class="c-programa__block-title"><?php echo esc_html( ca3_program_text( 'actions_title' ) ); ?></h2>
+							<ul class="c-programa__links">
+								<?php foreach ( $actions as $action ) : ?>
+									<li>
+										<a class="c-link-card c-link-card--<?php echo esc_attr( $color ); ?>" href="<?php echo esc_url( get_permalink( $action ) ); ?>">
+											<span class="c-link-card__text"><?php echo esc_html( get_the_title( $action ) ); ?></span>
+											<?php echo ca3_icon( 'link-arrow', 'c-link-card__icon' ); ?>
+										</a>
 									</li>
 								<?php endforeach; ?>
 							</ul>
@@ -117,17 +119,16 @@ while ( have_posts() ) :
 						</section>
 					<?php endif; ?>
 
-					<?php if ( $actions ) : ?>
-						<?php // Ações da Iniciativa: grade de 2 colunas. ?>
-						<section class="c-programa__block c-programa__actions">
-							<h2 class="c-programa__block-title"><?php echo esc_html( ca3_program_text( 'actions_title' ) ); ?></h2>
-							<ul class="c-programa__links">
-								<?php foreach ( $actions as $action ) : ?>
-									<li>
-										<a class="c-link-card c-link-card--<?php echo esc_attr( $color ); ?>" href="<?php echo esc_url( get_permalink( $action ) ); ?>">
-											<span class="c-link-card__text"><?php echo esc_html( get_the_title( $action ) ); ?></span>
-											<?php echo ca3_icon( 'link-arrow', 'c-link-card__icon' ); ?>
-										</a>
+					<?php if ( $axes ) : ?>
+						<section class="c-programa__block">
+							<h2 class="c-programa__block-title"><?php echo esc_html( ca3_program_text( 'axes_title' ) ); ?></h2>
+							<ul class="c-programa__axes">
+								<?php foreach ( $axes as $axis ) : ?>
+									<li class="c-programa__axis">
+										<span class="c-programa__axis-name"><?php echo esc_html( get_the_title( $axis ) ); ?></span>
+										<?php if ( has_excerpt( $axis ) ) : ?>
+											<span class="c-programa__axis-text"><?php echo esc_html( trim( get_the_excerpt( $axis ) ) ); ?></span>
+										<?php endif; ?>
 									</li>
 								<?php endforeach; ?>
 							</ul>

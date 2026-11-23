@@ -19,6 +19,9 @@ Container::make( 'post_meta', __( 'Página do programa', 'cidade-ativa-3' ) )
 			Field::make( 'checkbox', 'ca3_prog_in_carousel', __( 'Mostrar no carrossel "Nossos programas"', 'cidade-ativa-3' ) )
 				->set_help_text( __( 'A ordem segue o campo "Ordem" em Atributos da página.', 'cidade-ativa-3' ) )
 				->set_width( 50 ),
+			Field::make( 'select', 'ca3_prog_accent', __( 'Cor do rótulo "Ação" e do ">" do caminho', 'cidade-ativa-3' ) )
+				->set_options( array( '' => __( 'Padrão (vermelho)', 'cidade-ativa-3' ) ) + ca3_program_accent_options() )
+				->set_help_text( __( 'Troque se o contraste com a cor da capa ficar ruim. Nas iniciativas filhas sem cor própria, "Padrão" usa a escolha do programa.', 'cidade-ativa-3' ) ),
 			Field::make( 'image', 'ca3_prog_card_image', __( 'Imagem do card (carrossel "Nossos programas")', 'cidade-ativa-3' ) )
 				->set_help_text( __( 'Se ficar vazia, o card usa a imagem destacada.', 'cidade-ativa-3' ) ),
 			Field::make( 'text', 'ca3_prog_title_bold', __( 'Parte do nome em negrito (final do nome, ex.: do Sim)', 'cidade-ativa-3' ) )
