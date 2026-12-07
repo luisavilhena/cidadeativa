@@ -108,8 +108,11 @@
 	font-weight: var(--font-weight-semibold);
 }
 
-/* Ações concluídas: link para a lista de ações */
+/* Ações concluídas: a frase inteira é link para a lista de ações */
 .c-programa__data-link {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 4px;
 	color: inherit;
 	text-decoration: underline;
 	text-underline-offset: 3px;

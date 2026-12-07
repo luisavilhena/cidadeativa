@@ -186,9 +186,11 @@ function ca3_program_downloads( $post_id ) {
 
 /**
  * Ações da iniciativa: as iniciativas filhas publicadas.
+ * Primeiro as escolhidas em "Ordem das Ações da Iniciativa", na ordem arrastada;
+ * depois as demais, pelo campo "Ordem" (atributos da página) e data.
  */
 function ca3_program_actions( $post_id ) {
-	return get_posts(
+	$actions = get_posts(
 		array(
 			'post_type'   => 'ca-iniciativa',
 			'post_parent' => $post_id,
@@ -200,7 +202,50 @@ function ca3_program_actions( $post_id ) {
 			),
 		)
 	);
+
+	$chosen = function_exists( 'carbon_get_post_meta' ) ? (array) carbon_get_post_meta( $post_id, 'ca3_prog_actions_order' ) : array();
+	$order  = array_flip( array_map( 'intval', wp_list_pluck( $chosen, 'id' ) ) );
+
+	if ( ! $order ) {
+		return $actions;
+	}
+
+	$first = array();
+	$rest  = array();
+
+	foreach ( $actions as $action ) {
+		if ( isset( $order[ $action->ID ] ) ) {
+			$first[ $order[ $action->ID ] ] = $action;
+		} else {
+			$rest[] = $action;
+		}
+	}
+
+	ksort( $first );
+
+	return array_merge( array_values( $first ), $rest );
 }
+
+/**
+ * Campo "Ordem das Ações da Iniciativa": só lista as iniciativas filhas da página em edição.
+ */
+function ca3_program_actions_order_options( $args ) {
+	$post_id = isset( $_GET['post'] ) ? absint( $_GET['post'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+
+	// Busca/paginação do campo via REST: o ID da página vem do referer (post.php?post=ID).
+	if ( ! $post_id ) {
+		$referer = wp_get_referer();
+		if ( $referer ) {
+			parse_str( (string) wp_parse_url( $referer, PHP_URL_QUERY ), $query );
+			$post_id = isset( $query['post'] ) ? absint( $query['post'] ) : 0;
+		}
+	}
+
+	$args['post_parent'] = $post_id ? $post_id : -1; // Página nova: ainda sem filhas.
+
+	return $args;
+}
+add_filter( 'carbon_fields_association_field_options_ca3_prog_actions_order_post_ca-iniciativa', 'ca3_program_actions_order_options' );
 
 /**
  * Programas do carrossel "Nossos programas": os marcados para aparecer,

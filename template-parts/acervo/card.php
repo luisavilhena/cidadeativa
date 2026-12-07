@@ -8,7 +8,7 @@
 
 $category = ca3_acervo_item_category( get_the_ID(), ca3_acervo_page_id() );
 $variant  = isset( $args['variant'] ) ? $args['variant'] : '';
-$meta     = $category ? $category . '. ' . get_the_date( 'Y' ) : get_the_date( 'Y' );
+$meta     = $category;
 // Sempre começa com letra maiúscula (também em acentuadas).
 $meta     = mb_strtoupper( mb_substr( $meta, 0, 1 ) ) . mb_substr( $meta, 1 );
 ?>

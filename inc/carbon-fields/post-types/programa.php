@@ -62,6 +62,16 @@ Container::make( 'post_meta', __( 'Página do programa', 'cidade-ativa-3' ) )
 					)
 				)
 				->set_header_template( '<%- texto %>' ),
+			Field::make( 'association', 'ca3_prog_actions_order', __( 'Ordem das "Ações da Iniciativa"', 'cidade-ativa-3' ) )
+				->set_types(
+					array(
+						array(
+							'type'      => 'post',
+							'post_type' => 'ca-iniciativa',
+						),
+					)
+				)
+				->set_help_text( __( 'Adicione as ações (iniciativas filhas desta página) e arraste para escolher a ordem. As que não estiverem na lista aparecem depois, pelo campo "Ordem" em Atributos da página.', 'cidade-ativa-3' ) ),
 			Field::make( 'html', 'ca3_prog_help_columns' )
 				->set_html( '<p>' . esc_html__( 'Ordem na página: capa, Produtos (inclui os arquivos da caixa "Downloads"), "Ações da Iniciativa" (iniciativas filhas publicadas, em duas colunas) e, por fim, citação, texto de abertura e texto do editor.', 'cidade-ativa-3' ) . '</p>' ),
 		)

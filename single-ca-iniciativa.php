@@ -53,15 +53,18 @@ while ( have_posts() ) :
 				<?php if ( $data ) : ?>
 					<dl class="c-programa__data">
 						<?php foreach ( $data as $row ) : ?>
+							<?php $is_actions_link = $actions && isset( $row['name'] ) && 'actions_done' === $row['name']; ?>
 							<div>
+								<?php if ( $is_actions_link ) : ?>
+									<?php // Ações concluídas: a frase inteira (rótulo + número) leva até a lista de ações, mais abaixo na página. ?>
+									<a class="c-programa__data-link" href="#acoes">
+								<?php endif; ?>
 								<?php if ( $row['item'] ) : ?>
 									<dt><?php echo esc_html( $row['item'] ); ?>:</dt>
 								<?php endif; ?>
-								<?php if ( $actions && isset( $row['name'] ) && 'actions_done' === $row['name'] ) : ?>
-									<?php // Ações concluídas: leva até a lista de ações, mais abaixo na página. ?>
-									<dd><a class="c-programa__data-link" href="#acoes"><?php echo esc_html( $row['conteudo'] ); ?></a></dd>
-								<?php else : ?>
-									<dd><?php echo esc_html( $row['conteudo'] ); ?></dd>
+								<dd><?php echo esc_html( $row['conteudo'] ); ?></dd>
+								<?php if ( $is_actions_link ) : ?>
+									</a>
 								<?php endif; ?>
 							</div>
 						<?php endforeach; ?>
