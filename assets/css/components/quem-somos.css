@@ -33,26 +33,14 @@
 	text-align: center;
 }
 
-/* Parallax (a partir de tablet): o texto fica preso no centro da tela
-   enquanto o amarelo sobe por baixo dele, e só volta a rolar depois que
-   a tela inteira fica amarela.
-   - O texto fica num bloco da altura da tela (menos o cabeçalho), centrado
-     na vertical e preso logo abaixo do cabeçalho.
-   - Altura do amarelo: 1 tela + a curva do semicírculo (50vw) + o tempo
-     que a tela fica toda amarela com o texto parado (30svh). */
+/* A partir de tablet o amarelo é um semicírculo perfeito (altura = metade
+   da largura da tela), com o texto centralizado nele. */
 @media (min-width: 768px) {
 	.c-quem-somos__intro {
-		min-height: calc(100svh + 50vw + 30svh);
-		padding-block: 0;
-	}
-
-	.c-quem-somos__intro-inner {
-		position: sticky;
-		top: var(--header-height-scrolled);
 		display: flex;
 		flex-direction: column;
 		justify-content: center;
-		min-height: calc(100svh - var(--header-height-scrolled));
+		min-height: 50vw;
 	}
 }
 
@@ -90,15 +78,19 @@
 	}
 }
 
-/* Ilustração + espaço acima: no máximo 95% da altura da tela.
-   Se a altura limitar, a imagem diminui mantendo a proporção (contain). */
-.c-quem-somos__image {
-	width: min(100%, 58.5rem);                 /* 936px */
-	height: auto;
-	max-height: calc(95vh - var(--team-padding));
-	max-height: calc(95svh - var(--team-padding));
-	object-fit: contain;
+/* Ilustração: no máximo 95% da altura da tela (menos o espaço acima),
+   mantendo a proporção da imagem (936 × 820). */
+.c-quem-somos__stage {
+	--stage-max: 58.5rem;                      /* 936px */
+	position: relative;
+	width: min(100%, var(--stage-max), (95svh - var(--team-padding)) * 936 / 820);
 	margin-inline: auto;
+}
+
+.c-quem-somos__image {
+	display: block;
+	width: 100%;
+	height: auto;
 }
 
 .c-quem-somos__people {
@@ -109,29 +101,50 @@
 	margin-top: var(--space-lg);
 }
 
-/* Desktop: etiquetas posicionadas sobre a ilustração */
+/* Desktop: etiquetas fora da ilustração, num anel concêntrico a ela.
+   Cada posição do admin é um ângulo (0° = direita, 90° = embaixo).
+   O ponto do anel fica a --ring-gap da borda da ilustração e a etiqueta
+   é empurrada para fora do anel conforme o ângulo, sem cobrir as pessoas. */
 @media (min-width: 1024px) {
+	.c-quem-somos__team {
+		padding-bottom: 72px;                  /* espaço para as etiquetas da base */
+	}
+
+	.c-quem-somos__stage {
+		/* deixa espaço nas laterais para as etiquetas */
+		width: min(100% - 22rem, var(--stage-max), (95svh - var(--team-padding) - 144px) * 936 / 820);
+		margin-top: 72px;                      /* espaço para as etiquetas do topo */
+	}
+
 	.c-quem-somos__people {
+		--ring-gap: 0.75rem;
 		position: absolute;
-		inset: var(--space-xl) 0 0;
+		inset: 0;
 		display: block;
 		margin-top: 0;
 		pointer-events: none;
 	}
 
 	.c-quem-somos__person {
+		--angle: 0deg;
 		position: absolute;
+		left: calc(50% + cos(var(--angle)) * (50% + var(--ring-gap)));
+		top: calc(50% + sin(var(--angle)) * (50% + var(--ring-gap)));
+		transform: translate(
+			calc(-50% + cos(var(--angle)) * 50%),
+			calc(-50% + sin(var(--angle)) * 50%)
+		);
 		pointer-events: auto;
 	}
 
-	.c-quem-somos__person.is-topo           { top: 0;   left: 58%; }
-	.c-quem-somos__person.is-topo-esquerda  { top: 2%;  left: 8%; }
-	.c-quem-somos__person.is-esquerda       { top: 24%; left: 0; }
-	.c-quem-somos__person.is-esquerda-baixo { top: 57%; left: 1%; }
-	.c-quem-somos__person.is-centro         { top: 49%; left: 45%; }
-	.c-quem-somos__person.is-direita        { top: 21%; right: 0; }
-	.c-quem-somos__person.is-direita-baixo  { top: 70%; right: 0; }
-	.c-quem-somos__person.is-base           { top: 93%; left: 65%; }
+	.c-quem-somos__person.is-topo           { --angle: -70deg; }
+	.c-quem-somos__person.is-topo-esquerda  { --angle: -120deg; }
+	.c-quem-somos__person.is-esquerda       { --angle: -155deg; }
+	.c-quem-somos__person.is-esquerda-baixo { --angle: 170deg; }
+	.c-quem-somos__person.is-centro         { --angle: 120deg; }
+	.c-quem-somos__person.is-direita        { --angle: -30deg; }
+	.c-quem-somos__person.is-direita-baixo  { --angle: 25deg; }
+	.c-quem-somos__person.is-base           { --angle: 70deg; }
 }
 
 /* --------------------------------------------------------------------------

@@ -108,6 +108,13 @@
 	font-weight: var(--font-weight-semibold);
 }
 
+/* Ações concluídas: link para a lista de ações */
+.c-programa__data-link {
+	color: inherit;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
 .c-programa__media {
 	position: relative;
 	overflow: hidden;
@@ -124,7 +131,7 @@
 
 /* --------------------------------------------------------------------------
    Depois da capa, nesta ordem:
-     eixos, produtos e Ações da Iniciativa (2 colunas), na largura do
+     produtos e Ações da Iniciativa (2 colunas), na largura do
      contêiner, separados por linha de 2px na cor da página
      coluna de até 850px com citação e texto
    -------------------------------------------------------------------------- */
@@ -139,7 +146,7 @@
 	margin-inline: auto;
 }
 
-/* Espaço entre a capa e cada parte (eixos/produtos, ações, texto) */
+/* Espaço entre a capa e cada parte (produtos, ações, texto) */
 .c-programa > * + * {
 	margin-top: 73px;                          /* Figma: capa → conteúdo */
 }
@@ -152,10 +159,10 @@
 	border-top: 2px solid var(--program-accent);
 }
 
-/* Linha de 2px sempre no fim de ações/produtos/eixos, na largura dos blocos */
+/* Linha de 2px sempre no topo de ações/produtos, na largura dos blocos */
 .c-programa__blocks {
-	padding-bottom: 62px;
-	border-bottom: 2px solid var(--program-accent);
+	padding-top: 62px;
+	border-top: 2px solid var(--program-accent);
 }
 
 .c-programa__quote {
@@ -168,27 +175,6 @@
 	font-family: var(--font-heading);
 	font-size: 28px;
 	line-height: 1.15;
-}
-
-/* Eixos: nome em destaque (como em "Como atuamos") + resumo */
-.c-programa__axes {
-	display: grid;
-	gap: 16px;
-	margin-top: 15px;
-}
-
-.c-programa__axis-name {
-	display: block;
-	font-size: 20px;
-	font-weight: var(--font-weight-bold);
-	line-height: var(--line-heading);
-	color: var(--color-vermelho);
-}
-
-.c-programa__axis-text {
-	display: block;
-	font-size: 16px;
-	line-height: var(--line-body);
 }
 
 .c-programa__products {
@@ -278,7 +264,7 @@
 	}
 
 	.c-programa__blocks {
-		padding-bottom: 32px;
+		padding-top: 32px;
 	}
 
 	.c-programa__links {

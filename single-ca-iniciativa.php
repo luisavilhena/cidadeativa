@@ -17,7 +17,6 @@ while ( have_posts() ) :
 	$data       = ca3_program_cover_data( $post_id );
 	$quote      = ca3_program_field( $post_id, 'quote' );
 	$side_text  = ca3_program_field( $post_id, 'side_text' );
-	$axes       = ca3_program_axes( $post_id );
 	$products   = ca3_program_rows( $post_id, 'products', 'texto' );
 	$downloads  = ca3_program_downloads( $post_id );
 	$actions    = ca3_program_actions( $post_id );
@@ -58,7 +57,12 @@ while ( have_posts() ) :
 								<?php if ( $row['item'] ) : ?>
 									<dt><?php echo esc_html( $row['item'] ); ?>:</dt>
 								<?php endif; ?>
-								<dd><?php echo esc_html( $row['conteudo'] ); ?></dd>
+								<?php if ( $actions && isset( $row['name'] ) && 'actions_done' === $row['name'] ) : ?>
+									<?php // Ações concluídas: leva até a lista de ações, mais abaixo na página. ?>
+									<dd><a class="c-programa__data-link" href="#acoes"><?php echo esc_html( $row['conteudo'] ); ?></a></dd>
+								<?php else : ?>
+									<dd><?php echo esc_html( $row['conteudo'] ); ?></dd>
+								<?php endif; ?>
 							</div>
 						<?php endforeach; ?>
 					</dl>
@@ -74,70 +78,7 @@ while ( have_posts() ) :
 
 		<?php $has_content = '' !== trim( get_the_content() ); ?>
 
-		<?php // Ordem: capa → ações, produtos e eixos → citação e texto. ?>
-		<?php if ( $axes || $products || $downloads || $actions ) : ?>
-			<?php // Ações, produtos e eixos: alinhados à esquerda, separados por linha de 2px na cor da página; linha da largura dos blocos no fim. ?>
-			<div class="l-container">
-				<div class="c-programa__blocks">
-					<?php if ( $actions ) : ?>
-						<?php // Ações da Iniciativa: grade de 2 colunas. ?>
-						<section class="c-programa__block c-programa__actions">
-							<h2 class="c-programa__block-title"><?php echo esc_html( ca3_program_text( 'actions_title' ) ); ?></h2>
-							<ul class="c-programa__links">
-								<?php foreach ( $actions as $action ) : ?>
-									<li>
-										<a class="c-link-card c-link-card--<?php echo esc_attr( $color ); ?>" href="<?php echo esc_url( get_permalink( $action ) ); ?>">
-											<span class="c-link-card__text"><?php echo esc_html( get_the_title( $action ) ); ?></span>
-											<?php echo ca3_icon( 'link-arrow', 'c-link-card__icon' ); ?>
-										</a>
-									</li>
-								<?php endforeach; ?>
-							</ul>
-						</section>
-					<?php endif; ?>
-
-					<?php if ( $products || $downloads ) : ?>
-						<?php // Produtos: tudo o que não é eixo nem ação (itens do campo Produtos + arquivos de Downloads). ?>
-						<section class="c-programa__block">
-							<h2 class="c-programa__block-title"><?php echo esc_html( ca3_program_text( 'products_title' ) ); ?></h2>
-							<ul class="c-programa__products">
-								<?php foreach ( $products as $product ) : ?>
-									<li>
-										<?php if ( ! empty( $product['link'] ) ) : ?>
-											<a href="<?php echo esc_url( $product['link'] ); ?>"><?php echo esc_html( $product['texto'] ); ?></a>
-										<?php else : ?>
-											<?php echo esc_html( $product['texto'] ); ?>
-										<?php endif; ?>
-									</li>
-								<?php endforeach; ?>
-								<?php foreach ( $downloads as $download ) : ?>
-									<li>
-										<a href="<?php echo esc_url( $download['file'] ); ?>" target="_blank" rel="noopener"><?php echo esc_html( $download['name'] ? $download['name'] : wp_basename( $download['file'] ) ); ?></a>
-									</li>
-								<?php endforeach; ?>
-							</ul>
-						</section>
-					<?php endif; ?>
-
-					<?php if ( $axes ) : ?>
-						<section class="c-programa__block">
-							<h2 class="c-programa__block-title"><?php echo esc_html( ca3_program_text( 'axes_title' ) ); ?></h2>
-							<ul class="c-programa__axes">
-								<?php foreach ( $axes as $axis ) : ?>
-									<li class="c-programa__axis">
-										<span class="c-programa__axis-name"><?php echo esc_html( get_the_title( $axis ) ); ?></span>
-										<?php if ( has_excerpt( $axis ) ) : ?>
-											<span class="c-programa__axis-text"><?php echo esc_html( trim( get_the_excerpt( $axis ) ) ); ?></span>
-										<?php endif; ?>
-									</li>
-								<?php endforeach; ?>
-							</ul>
-						</section>
-					<?php endif; ?>
-				</div>
-			</div>
-		<?php endif; ?>
-
+		<?php // Ordem: capa → citação e texto → ações e produtos. ?>
 		<?php if ( $quote || $side_text || $has_content ) : ?>
 			<div class="l-container">
 				<div class="c-programa__column">
@@ -160,6 +101,53 @@ while ( have_posts() ) :
 				</div>
 			</div>
 		<?php endif; ?>
+				<?php if ( $products || $downloads || $actions ) : ?>
+			<?php // Ações e produtos: alinhados à esquerda, separados por linha de 2px na cor da página; linha da largura dos blocos no fim. ?>
+			<div class="l-container">
+				<div class="c-programa__blocks">
+					<?php if ( $actions ) : ?>
+						<?php // Ações da Iniciativa: grade de 2 colunas. ?>
+						<section id="acoes" class="c-programa__block c-programa__actions">
+							<h2 class="c-programa__block-title"><?php echo esc_html( ca3_program_text( 'actions_title' ) ); ?></h2>
+							<ul class="c-programa__links">
+								<?php foreach ( $actions as $action ) : ?>
+									<li>
+										<a class="c-link-card c-link-card--<?php echo esc_attr( $color ); ?>" href="<?php echo esc_url( get_permalink( $action ) ); ?>">
+											<span class="c-link-card__text"><?php echo esc_html( get_the_title( $action ) ); ?></span>
+											<?php echo ca3_icon( 'link-arrow', 'c-link-card__icon' ); ?>
+										</a>
+									</li>
+								<?php endforeach; ?>
+							</ul>
+						</section>
+					<?php endif; ?>
+
+					<?php if ( $products || $downloads ) : ?>
+						<?php // Produtos: tudo o que não é ação (itens do campo Produtos + arquivos de Downloads). ?>
+						<section class="c-programa__block">
+							<h2 class="c-programa__block-title"><?php echo esc_html( ca3_program_text( 'products_title' ) ); ?></h2>
+							<ul class="c-programa__products">
+								<?php foreach ( $products as $product ) : ?>
+									<li>
+										<?php if ( ! empty( $product['link'] ) ) : ?>
+											<a href="<?php echo esc_url( $product['link'] ); ?>"><?php echo esc_html( $product['texto'] ); ?></a>
+										<?php else : ?>
+											<?php echo esc_html( $product['texto'] ); ?>
+										<?php endif; ?>
+									</li>
+								<?php endforeach; ?>
+								<?php foreach ( $downloads as $download ) : ?>
+									<li>
+										<a href="<?php echo esc_url( $download['file'] ); ?>" target="_blank" rel="noopener"><?php echo esc_html( $download['name'] ? $download['name'] : wp_basename( $download['file'] ) ); ?></a>
+									</li>
+								<?php endforeach; ?>
+							</ul>
+						</section>
+					<?php endif; ?>
+				</div>
+			</div>
+		<?php endif; ?>
+
 	</article>
 
 	<?php $carousel_title = ca3_program_text( 'carousel_title' ); ?>

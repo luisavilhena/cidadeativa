@@ -63,6 +63,6 @@ Container::make( 'post_meta', __( 'Página do programa', 'cidade-ativa-3' ) )
 				)
 				->set_header_template( '<%- texto %>' ),
 			Field::make( 'html', 'ca3_prog_help_columns' )
-				->set_html( '<p>' . esc_html__( 'Ordem na página: capa, Eixos (caixa "Dados da iniciativa"), Produtos (inclui os arquivos da caixa "Downloads"), "Ações da Iniciativa" (iniciativas filhas publicadas, em duas colunas) e, por fim, citação, texto de abertura e texto do editor.', 'cidade-ativa-3' ) . '</p>' ),
+				->set_html( '<p>' . esc_html__( 'Ordem na página: capa, Produtos (inclui os arquivos da caixa "Downloads"), "Ações da Iniciativa" (iniciativas filhas publicadas, em duas colunas) e, por fim, citação, texto de abertura e texto do editor.', 'cidade-ativa-3' ) . '</p>' ),
 		)
 	);

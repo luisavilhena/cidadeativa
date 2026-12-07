@@ -23,7 +23,7 @@ while ( have_posts() ) :
 			<header class="c-noticia__header">
 				<h1 class="c-noticia__title"><?php the_title(); ?></h1>
 				<p class="c-noticia__meta">
-					<time datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>"><?php echo esc_html( ucfirst( get_the_date( 'F j. Y' ) ) ); ?></time>
+					<time datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>"><?php echo esc_html( get_the_date( 'j \d\e F \d\e Y' ) ); ?></time>
 					| <?php echo esc_html( trim( $prefix . ' ' . get_the_author() ) ); ?>
 				</p>
 			</header>

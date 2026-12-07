@@ -83,7 +83,7 @@ function ca3_register_component_fields() {
 add_action( 'carbon_fields_register_fields', 'ca3_register_component_fields' );
 
 /**
- * Registra os campos dos tipos de conteúdo (iniciativas, eixos, equipe...).
+ * Registra os campos dos tipos de conteúdo (iniciativas, equipe...).
  */
 function ca3_register_post_type_fields() {
 	require_once CA3_DIR . '/inc/carbon-fields/post-types/iniciativa.php';
@@ -97,20 +97,3 @@ function ca3_register_post_type_fields() {
 	require_once CA3_DIR . '/inc/carbon-fields/options/site-chrome.php';
 }
 add_action( 'carbon_fields_register_fields', 'ca3_register_post_type_fields' );
-
-/**
- * Cores dos eixos. As chaves são as mesmas do tema antigo (cidade-ativa-2),
- * porque é esse valor que está salvo em cada eixo.
- */
-function ca3_legacy_color_options() {
-	return array(
-		'#FF5000' => 'orange',
-		'#FFDD00' => 'yellow',
-		'#00C4B3' => 'green',
-		'#C3D500' => 'green-lemon',
-		'#904799' => 'purple',
-		'#0065A0' => 'dark-blue',
-		'#0080BB' => 'light-blue',
-		'#FF5859' => 'salmon',
-	);
-}

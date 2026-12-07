@@ -8,6 +8,11 @@
 	padding-bottom: 100px;                     /* Figma: paginação → faixa verde */
 }
 
+/* Mesma largura da página do Acervo (.c-acervo-lista__container) */
+.c-noticias-lista > .l-container {
+	width: min(90%, 1152px);
+}
+
 .c-noticias-lista__toolbar {
 	margin-top: 73px;                          /* Figma: texto → busca */
 }
@@ -19,8 +24,8 @@
 /* Grid de cards (c-card) */
 .c-noticias-lista__grid {
 	display: grid;
-	grid-template-columns: repeat(3, minmax(0, 1fr));
-	gap: 24px 25px;                            /* Figma: 24px entre linhas, 25px entre colunas */
+	grid-template-columns: repeat(4, minmax(0, 1fr));   /* 4 cards por linha */
+	gap: 24px;
 	margin-top: 40px;                          /* Figma: busca → grid */
 }
 

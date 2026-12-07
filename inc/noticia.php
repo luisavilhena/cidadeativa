@@ -192,6 +192,57 @@ function ca3_post_group_images( $html ) {
 		$root->removeChild( $node );
 	}
 
+	// 0c) Vídeo seguido de parágrafo todo em itálico → esse parágrafo vira a legenda do vídeo.
+	$is_italic_paragraph = function ( $node ) {
+		if ( ! $node instanceof DOMElement || 'p' !== $node->nodeName || '' === trim( str_replace( "\xc2\xa0", ' ', $node->textContent ) ) ) {
+			return false;
+		}
+		foreach ( $node->childNodes as $child ) {
+			if ( $child instanceof DOMText && '' === trim( str_replace( "\xc2\xa0", ' ', $child->textContent ) ) ) {
+				continue;
+			}
+			if ( $child instanceof DOMElement && ( in_array( $child->nodeName, array( 'em', 'i' ), true ) || 'br' === $child->nodeName ) ) {
+				continue;
+			}
+			return false;
+		}
+		return true;
+	};
+
+	foreach ( iterator_to_array( $root->childNodes ) as $node ) {
+		if ( ! $node instanceof DOMElement || 'figure' !== $node->nodeName || 'c-post-video' !== $node->getAttribute( 'class' ) ) {
+			continue;
+		}
+
+		$next = $node->nextSibling;
+		while ( $next instanceof DOMText && '' === trim( $next->textContent ) ) {
+			$next = $next->nextSibling;
+		}
+		if ( ! $is_italic_paragraph( $next ) ) {
+			continue;
+		}
+
+		$wrap = $doc->createElement( 'figure' );
+		$wrap->setAttribute( 'class', 'c-post-video-figure' );
+		$root->insertBefore( $wrap, $node );
+
+		$video = $doc->createElement( 'div' );
+		$video->setAttribute( 'class', 'c-post-video' );
+		while ( $node->firstChild ) {
+			$video->appendChild( $node->firstChild );
+		}
+		$wrap->appendChild( $video );
+		$root->removeChild( $node );
+
+		$caption = $doc->createElement( 'figcaption' );
+		$caption->setAttribute( 'class', 'c-post-figure__caption' );
+		while ( $next->firstChild ) {
+			$caption->appendChild( $next->firstChild );
+		}
+		$wrap->appendChild( $caption );
+		$root->removeChild( $next );
+	}
+
 	// 1) <p> só com imagem (ou link com imagem) → <figure class="c-post-figure">.
 	foreach ( iterator_to_array( $root->childNodes ) as $node ) {
 		if ( ! $node instanceof DOMElement || 'p' !== $node->nodeName || '' !== trim( str_replace( "\xc2\xa0", '', $node->textContent ) ) ) {

@@ -1,6 +1,6 @@
 <?php
 /**
- * Componente: Notícias. Mostra os 3 últimos posts do blog.
+ * Componente: Notícias. Mostra os 4 últimos posts do blog.
  *
  * @package cidade-ativa-3
  */
@@ -12,7 +12,7 @@ $buttons = ca3_get( $args, 'buttons', array() );
 $news_query = new WP_Query(
 	array(
 		'post_type'           => 'post',
-		'posts_per_page'      => 3,
+		'posts_per_page'      => 4,
 		'ignore_sticky_posts' => true,
 		'no_found_rows'       => true,
 	)

@@ -31,11 +31,21 @@
 	text-decoration: underline;
 }
 
+/* Títulos do texto: nunca menores do que o texto corrido (16px) */
+.c-post-content h1,
 .c-post-content h2,
 .c-post-content h3,
 .c-post-content h4 {
 	margin-top: 1.5em;
 	font-size: var(--text-h4);
+	line-height: var(--line-heading);
+}
+
+.c-post-content h5,
+.c-post-content h6 {
+	margin-top: 1.5em;
+	font-size: 18px;
+	font-weight: var(--font-weight-semibold);
 	line-height: var(--line-heading);
 }
 
@@ -57,6 +67,7 @@
 
 /* Figura e vídeo: largura toda do contêiner */
 .c-post-content > .c-post-video,
+.c-post-content > .c-post-video-figure,
 .c-post-content > .wp-block-embed,
 .c-post-content > .c-post-figure,
 .c-post-content > .wp-block-image,
@@ -66,7 +77,8 @@
 	margin-block: 48px;
 }
 
-.c-post-figure {
+.c-post-figure,
+.c-post-video-figure {
 	margin: 0;
 }
 
@@ -110,9 +122,8 @@
 	width: 0;
 	min-width: 100%;
 	margin: 0;
-	padding: 12px 41px;                        /* Figma: faixa da legenda */
-	background-color: var(--color-branco);
-	font-size: 16px;
+	padding: 8px 0px 12px;                    /* faixa da legenda; 8px da imagem */
+	font-size: 14px;
 	line-height: var(--line-body);
 	color: var(--color-cinza);
 }
@@ -138,8 +149,29 @@
 	position: relative;
 }
 
+/* A imagem tem o tamanho real (até a área da galeria, 1144×761 no Figma),
+   para a figura — e a legenda — terem exatamente a largura da imagem. */
+.c-post-gallery {
+	--gallery-frame: calc(min(90vw, var(--container-max)) * 761 / 1144);
+}
+
+.c-post-gallery .c-carousel__slide {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;                   /* imagens menores ficam no meio */
+}
+
 .c-post-gallery .c-post-figure img {
-	aspect-ratio: 1144 / 761;                  /* Figma: galeria */
+	width: auto;
+	max-width: 100%;
+	height: auto;
+	max-height: min(var(--gallery-frame), 85vh);   /* desktop: até 85% da tela */
+}
+
+/* Legenda do carrossel: sem fundo, alinhada à borda da imagem */
+.c-post-gallery .c-post-figure__caption {
+	padding-inline: 0;
+	background-color: transparent;
 }
 
 .c-post-gallery__arrow {
@@ -188,6 +220,7 @@
 
 @media (max-width: 767px) {
 	.c-post-content > .c-post-video,
+	.c-post-content > .c-post-video-figure,
 	.c-post-content > .wp-block-embed,
 	.c-post-content > .c-post-figure,
 	.c-post-content > .wp-block-image,
@@ -198,8 +231,7 @@
 
 	.c-post-figure__caption,
 	.c-post-content > .wp-block-image figcaption {
-		padding: 10px 16px;
-		font-size: 14px;
+		padding: 8px 16px 10px;
 	}
 
 	.c-post-images {

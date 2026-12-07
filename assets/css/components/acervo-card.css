@@ -32,10 +32,15 @@
 }
 
 .c-acervo-card__meta {
+	display: block;
 	margin-top: 28px;                          /* Figma: capa → texto */
 	font-size: 18px;
 	line-height: var(--line-body);
 	color: var(--color-vermelho);
+}
+
+.c-acervo-card__meta::first-letter {
+	text-transform: uppercase;                 /* sempre começa com maiúscula */
 }
 
 .c-acervo-card__title {

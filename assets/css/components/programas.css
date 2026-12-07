@@ -26,7 +26,16 @@
 }
 
 .c-programas__track .c-carousel__slide {
+	display: flex;
+	min-width: 0;                              /* o conteúdo nunca alarga o card */
 	scroll-snap-align: center;
+}
+
+/* Todos os cards com a mesma largura e altura (a do maior) */
+.c-programas__track .c-program-card {
+	flex: 1 1 auto;
+	width: 100%;
+	min-width: 0;
 }
 
 .c-programas__nav {

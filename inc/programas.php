@@ -5,7 +5,7 @@
  *
  * Página do programa (single-ca-iniciativa.php):
  *   capa colorida (cor do programa) + dados + foto
- *   coluna de até 850px: eixos e produtos (+ downloads)
+ *   produtos (+ downloads)
  *   ações (filhas) na largura do contêiner, em 2 colunas
  *   coluna de até 850px: citação, texto de abertura + texto do editor
  *   (c-post-content, com o grid de imagens)
@@ -142,6 +142,7 @@ function ca3_program_cover_data( $post_id ) {
 		$value = trim( (string) ca3_program_field( $post_id, $name ) );
 		if ( '' !== $value ) {
 			$rows[] = array(
+				'name'     => $name,
 				'item'     => ca3_program_text( 'label_' . $name ),
 				'conteudo' => $value,
 			);
@@ -181,28 +182,6 @@ function ca3_program_downloads( $post_id ) {
 			}
 		)
 	);
-}
-
-/**
- * Eixos da iniciativa (campo "Eixos" da caixa "Dados da iniciativa"),
- * só os publicados.
- *
- * @return WP_Post[]
- */
-function ca3_program_axes( $post_id ) {
-	if ( ! function_exists( 'carbon_get_post_meta' ) ) {
-		return array();
-	}
-
-	$axes = array();
-	foreach ( (array) carbon_get_post_meta( $post_id, 'ca_iniciativa_eixos' ) as $item ) {
-		$axis = get_post( isset( $item['id'] ) ? (int) $item['id'] : 0 );
-		if ( $axis && 'publish' === $axis->post_status ) {
-			$axes[] = $axis;
-		}
-	}
-
-	return $axes;
 }
 
 /**

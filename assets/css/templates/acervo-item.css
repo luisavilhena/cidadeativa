@@ -48,7 +48,7 @@
 }
 
 .c-acervo-item__meta {
-	margin-top: 60px;                          /* Figma: título → categoria */
+	margin: 0 0 30px;                          /* categoria acima do título */
 	font-size: 18px;
 	line-height: var(--line-body);
 	color: var(--color-vermelho);
@@ -75,7 +75,7 @@
 /* Texto */
 .c-acervo-item__body {
 	max-width: 568px;
-	padding-top: 83px;                         /* Figma: categoria → texto */
+	padding-top: 50px;                         /* título → resumo */
 	font-size: 16px;
 	line-height: var(--line-body);
 }
@@ -93,6 +93,30 @@
 
 .c-acervo-item__description p + p {
 	margin-top: 1em;
+}
+
+/* Títulos da descrição: nunca menores do que o texto corrido (16px) */
+.c-acervo-item__description h1,
+.c-acervo-item__description h2,
+.c-acervo-item__description h3,
+.c-acervo-item__description h4 {
+	font-size: var(--text-h4);
+	line-height: var(--line-heading);
+}
+
+.c-acervo-item__description h5,
+.c-acervo-item__description h6 {
+	font-size: 18px;
+	font-weight: var(--font-weight-semibold);
+	line-height: var(--line-heading);
+}
+
+.c-acervo-item__description > * + * {
+	margin-top: 1em;
+}
+
+.c-acervo-item__description > * + :is(h1, h2, h3, h4, h5, h6) {
+	margin-top: 1.5em;
 }
 
 .c-acervo-item__info {
@@ -185,7 +209,7 @@
 	}
 
 	.c-acervo-item__meta {
-		margin-top: 16px;
+		margin-bottom: 16px;
 	}
 
 	.c-acervo-item__aside {

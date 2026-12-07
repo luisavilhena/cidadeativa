@@ -19,8 +19,8 @@ while ( have_posts() ) :
 		<div class="c-acervo-item__container">
 			<div class="c-acervo-item__grid">
 				<header class="c-acervo-item__header">
-					<h1 class="c-acervo-item__title"><?php the_title(); ?></h1>
 					<p class="c-acervo-item__meta"><?php echo esc_html( $category ? $category . '. ' . get_the_date( 'Y' ) : get_the_date( 'Y' ) ); ?></p>
+					<h1 class="c-acervo-item__title"><?php the_title(); ?></h1>
 				</header>
 
 				<aside class="c-acervo-item__aside">

@@ -120,7 +120,8 @@ function ca3_acervo_item_category( $post_id, $page_id = null ) {
 
 	foreach ( get_the_category( $post_id ) as $term ) {
 		if ( ! $parent || (int) $term->parent === $parent ) {
-			return $term->name;
+			// Sempre com a primeira letra maiúscula (também em acentuadas).
+			return mb_strtoupper( mb_substr( $term->name, 0, 1 ) ) . mb_substr( $term->name, 1 );
 		}
 	}
 

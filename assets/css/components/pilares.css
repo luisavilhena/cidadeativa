@@ -3,13 +3,13 @@
    ========================================================================== */
 
 .c-pilares {
-	padding-top: 123px;                        /* Figma: fim de Números → título */
+	padding-top: 180px;                        /* fim de Números → título (mais espaço que o Figma, 123px) */
 	padding-bottom: 172px;                     /* Figma: fim do texto → Programas */
 }
 
 @media (max-width: 767px) {
 	.c-pilares {
-		padding-top: 64px;
+		padding-top: 96px;
 		padding-bottom: 88px;
 	}
 }

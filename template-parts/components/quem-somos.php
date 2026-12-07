@@ -31,6 +31,7 @@ ca3_section_open( 'quem_somos', $args );
 
 	<?php if ( $image || $people ) : ?>
 		<div class="l-container c-quem-somos__team">
+			<div class="c-quem-somos__stage">
 			<?php echo ca3_image( $image, 'full', 'c-quem-somos__image' ); ?>
 
 			<?php if ( $people ) : ?>
@@ -85,6 +86,7 @@ ca3_section_open( 'quem_somos', $args );
 					<?php endforeach; ?>
 				</ul>
 			<?php endif; ?>
+			</div>
 		</div>
 	<?php endif; ?>
 

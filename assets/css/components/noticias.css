@@ -31,7 +31,20 @@
 
 .c-noticias__list {
 	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
-	gap: var(--grid-gap);
+	grid-template-columns: repeat(4, minmax(0, 1fr));   /* 4 cards, como no Acervo */
+	gap: 40px 24px;                            /* mesmos espaços do Acervo */
 	margin-top: var(--space-xl);
+}
+
+@media (max-width: 1023px) {
+	.c-noticias__list {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 767px) {
+	.c-noticias__list {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 24px;
+	}
 }
