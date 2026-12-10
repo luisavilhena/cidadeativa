@@ -101,23 +101,21 @@
 	margin-top: var(--space-lg);
 }
 
-/* Desktop: etiquetas fora da ilustração, num anel concêntrico a ela.
-   Cada posição do admin é um ângulo (0° = direita, 90° = embaixo).
-   O ponto do anel fica a --ring-gap da borda da ilustração e a etiqueta
-   é empurrada para fora do anel conforme o ângulo, sem cobrir as pessoas. */
+/* Desktop: etiquetas sobre a borda da ilustração, metade dentro e metade
+   fora, como na referência. Cada posição do admin é um ponto (--x, --y) em
+   % da ilustração; a etiqueta fica centralizada nesse ponto. */
 @media (min-width: 1024px) {
 	.c-quem-somos__team {
-		padding-bottom: 72px;                  /* espaço para as etiquetas da base */
+		padding-bottom: 40px;                  /* espaço para as etiquetas da base */
 	}
 
 	.c-quem-somos__stage {
-		/* deixa espaço nas laterais para as etiquetas */
-		width: min(100% - 22rem, var(--stage-max), (95svh - var(--team-padding) - 144px) * 936 / 820);
-		margin-top: 72px;                      /* espaço para as etiquetas do topo */
+		/* deixa espaço nas laterais para a metade de fora das etiquetas */
+		width: min(100% - 18rem, var(--stage-max), (95svh - var(--team-padding) - 80px) * 936 / 820);
+		margin-top: 40px;                      /* espaço para as etiquetas do topo */
 	}
 
 	.c-quem-somos__people {
-		--ring-gap: 0.75rem;
 		position: absolute;
 		inset: 0;
 		display: block;
@@ -126,25 +124,26 @@
 	}
 
 	.c-quem-somos__person {
-		--angle: 0deg;
+		--x: 50%;
+		--y: 50%;
 		position: absolute;
-		left: calc(50% + cos(var(--angle)) * (50% + var(--ring-gap)));
-		top: calc(50% + sin(var(--angle)) * (50% + var(--ring-gap)));
-		transform: translate(
-			calc(-50% + cos(var(--angle)) * 50%),
-			calc(-50% + sin(var(--angle)) * 50%)
-		);
+		left: var(--x);
+		top: var(--y);
+		transform: translate(-50%, -50%);
 		pointer-events: auto;
 	}
 
-	.c-quem-somos__person.is-topo           { --angle: -70deg; }
-	.c-quem-somos__person.is-topo-esquerda  { --angle: -120deg; }
-	.c-quem-somos__person.is-esquerda       { --angle: -155deg; }
-	.c-quem-somos__person.is-esquerda-baixo { --angle: 170deg; }
-	.c-quem-somos__person.is-centro         { --angle: 120deg; }
-	.c-quem-somos__person.is-direita        { --angle: -30deg; }
-	.c-quem-somos__person.is-direita-baixo  { --angle: 25deg; }
-	.c-quem-somos__person.is-base           { --angle: 70deg; }
+	.c-quem-somos__person.is-topo           { --x: 36%;  --y: 3%; }
+	.c-quem-somos__person.is-topo-esquerda  { --x: 6%;   --y: 10%; }
+	.c-quem-somos__person.is-topo-direita   { --x: 96%;  --y: 10%; }
+	.c-quem-somos__person.is-esquerda       { --x: -2%;  --y: 32%; }
+	.c-quem-somos__person.is-esquerda-baixo { --x: 0%;   --y: 62%; }
+	.c-quem-somos__person.is-direita        { --x: 103%; --y: 48%; }
+	.c-quem-somos__person.is-direita-baixo  { --x: 100%; --y: 72%; }
+	.c-quem-somos__person.is-base-esquerda  { --x: 5%;   --y: 92%; }
+	.c-quem-somos__person.is-base-direita   { --x: 88%;  --y: 92%; }
+	.c-quem-somos__person.is-base           { --x: 50%;  --y: 100%; }
+	.c-quem-somos__person.is-centro         { --x: 50%;  --y: 50%; }
 }
 
 /* --------------------------------------------------------------------------

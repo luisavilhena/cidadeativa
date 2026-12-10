@@ -137,6 +137,10 @@
 	background-color: var(--color-amarelo-border);
 }
 
+.c-section.has-bg-amarelo-claro {
+	background-color: var(--color-amarelo-claro);
+}
+
 /* --------------------------------------------------------------------------
    Cor do programa (has-program-{cor}): usada na página do programa e nos
    cards. --program-accent é o tom escuro (linhas e setas): no Figma, o

@@ -57,12 +57,15 @@ return array(
 						array(
 							'topo'            => __( 'Topo', 'cidade-ativa-3' ),
 							'topo-esquerda'   => __( 'Topo à esquerda', 'cidade-ativa-3' ),
+							'topo-direita'    => __( 'Topo à direita', 'cidade-ativa-3' ),
 							'esquerda'        => __( 'Esquerda', 'cidade-ativa-3' ),
 							'esquerda-baixo'  => __( 'Esquerda, mais abaixo', 'cidade-ativa-3' ),
 							'centro'          => __( 'Centro', 'cidade-ativa-3' ),
 							'direita'         => __( 'Direita', 'cidade-ativa-3' ),
 							'direita-baixo'   => __( 'Direita, mais abaixo', 'cidade-ativa-3' ),
+							'base-esquerda'   => __( 'Base à esquerda', 'cidade-ativa-3' ),
 							'base'            => __( 'Base', 'cidade-ativa-3' ),
+							'base-direita'    => __( 'Base à direita', 'cidade-ativa-3' ),
 						)
 					)
 					->set_width( 33 ),

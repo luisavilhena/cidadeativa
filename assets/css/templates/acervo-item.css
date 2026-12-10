@@ -121,7 +121,8 @@
 
 .c-acervo-item__info {
 	margin-top: 20px;                          /* Figma: uma linha em branco */
-	color: var(--color-vermelho);
+	color: var(--color-preta);
+	font-weight: var(--font-weight-bold);
 }
 
 .c-acervo-item__info strong {

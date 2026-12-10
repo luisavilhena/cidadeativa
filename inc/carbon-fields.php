@@ -48,6 +48,7 @@ function ca3_background_options() {
 		'lima'        => __( 'Verde lima', 'cidade-ativa-3' ),
 		'azul'        => __( 'Azul claro', 'cidade-ativa-3' ),
 		'amarelo'     => __( 'Amarelo', 'cidade-ativa-3' ),
+		'amarelo-claro' => __( 'Amarelo claro', 'cidade-ativa-3' ),
 	);
 }
 
