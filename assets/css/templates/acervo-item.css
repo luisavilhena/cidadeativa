@@ -149,10 +149,17 @@
 	line-height: var(--line-heading);
 }
 
+/* Lista de links com marcador, igual aos "Produtos" do programa */
 .c-acervo-item__links-list {
-	display: grid;
-	gap: 12px;
-	margin-top: 12px;                          /* Figma: título → card */
+	margin-top: 15px;                          /* título → lista */
+	padding-left: 24px;
+	list-style: disc;
+	font-size: 16px;
+	line-height: var(--line-body);
+}
+
+.c-acervo-item__links-list a {
+	color: inherit;
 }
 
 /* --------------------------------------------------------------------------

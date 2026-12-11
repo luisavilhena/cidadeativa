@@ -29,6 +29,32 @@
 	border-radius: 50vw 50vw 0 0;             /* semicírculo perfeito em qualquer largura (largura total da tela) */
 }
 
+/* Animação (quem-somos.js): quando o semicírculo inteiro está na tela, a
+   seção fica presa (sticky) por um trecho curto de rolagem (--qs-pin).
+   Nesse trecho o amarelo se expande, de semicírculo até cobrir a tela toda:
+   os cantos se completam (raio → 0) e ele sobe até o topo da tela.
+   --qs-fill vai de 0 a 1; --qs-top é a distância da seção ao topo da tela. */
+.c-quem-somos__pin.is-animated {
+	--qs-pin: 45svh;                           /* rolagem em que a seção fica presa */
+}
+
+/* Espaço do trilho: enquanto ele passa, a seção continua parada */
+.c-quem-somos__pin.is-animated::after {
+	content: "";
+	display: block;
+	height: var(--qs-pin);
+}
+
+.c-quem-somos__pin.is-animated .c-quem-somos__intro {
+	position: sticky;
+	top: var(--qs-top, 0px);                   /* base do semicírculo na base da tela */
+}
+
+.c-quem-somos__pin.is-animated .c-quem-somos__intro::before {
+	top: calc(-1 * max(0px, var(--qs-top, 0px)) * var(--qs-fill, 0));
+	border-radius: calc((1 - var(--qs-fill, 0)) * 50vw) calc((1 - var(--qs-fill, 0)) * 50vw) 0 0;
+}
+
 .c-quem-somos__intro-inner {
 	text-align: center;
 }

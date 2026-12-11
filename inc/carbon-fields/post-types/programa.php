@@ -13,14 +13,15 @@ Container::make( 'post_meta', __( 'Página do programa', 'cidade-ativa-3' ) )
 	->add_tab(
 		__( 'Capa e cor', 'cidade-ativa-3' ),
 		array(
-			Field::make( 'select', 'ca3_prog_color', __( 'Cor da página', 'cidade-ativa-3' ) )
-				->set_options( array( '' => __( 'Usar a cor do programa (iniciativas filhas)', 'cidade-ativa-3' ) ) + ca3_program_color_options() )
+			Field::make( 'color', 'ca3_prog_color', __( 'Cor da página', 'cidade-ativa-3' ) )
+				->set_palette( array_values( ca3_program_color_palette() ) )
+				->set_help_text( __( 'Qualquer cor. O hover dos botões e cards fica automaticamente mais escuro. Nas iniciativas filhas, deixe vazio para usar a cor do programa.', 'cidade-ativa-3' ) )
 				->set_width( 50 ),
 			Field::make( 'checkbox', 'ca3_prog_in_carousel', __( 'Mostrar no carrossel "Nossos programas"', 'cidade-ativa-3' ) )
 				->set_help_text( __( 'A ordem segue o campo "Ordem" em Atributos da página.', 'cidade-ativa-3' ) )
 				->set_width( 50 ),
 			Field::make( 'select', 'ca3_prog_accent', __( 'Cor do rótulo "Ação" e do ">" do caminho', 'cidade-ativa-3' ) )
-				->set_options( array( '' => __( 'Padrão (vermelho)', 'cidade-ativa-3' ) ) + ca3_program_accent_options() )
+				->set_options( array( '' => __( 'Padrão (vermelho #ef4656)', 'cidade-ativa-3' ) ) + ca3_program_accent_options() )
 				->set_help_text( __( 'Troque se o contraste com a cor da capa ficar ruim. Nas iniciativas filhas sem cor própria, "Padrão" usa a escolha do programa.', 'cidade-ativa-3' ) ),
 			Field::make( 'image', 'ca3_prog_card_image', __( 'Imagem do card (carrossel "Nossos programas")', 'cidade-ativa-3' ) )
 				->set_help_text( __( 'Se ficar vazia, o card usa a imagem destacada.', 'cidade-ativa-3' ) ),

@@ -17,15 +17,18 @@ $collab_color = '';
 
 ca3_section_open( 'quem_somos', $args );
 ?>
-	<div class="c-quem-somos__intro">
-		<div class="l-container c-quem-somos__intro-inner">
-			<?php if ( $title ) : ?>
-				<h2 class="c-section__title"><?php echo esc_html( $title ); ?></h2>
-			<?php endif; ?>
+	<?php // Trilho: o semicírculo fica preso na tela enquanto cresce (quem-somos.js). ?>
+	<div class="c-quem-somos__pin">
+		<div class="c-quem-somos__intro">
+			<div class="l-container c-quem-somos__intro-inner">
+				<?php if ( $title ) : ?>
+					<h2 class="c-section__title"><?php echo esc_html( $title ); ?></h2>
+				<?php endif; ?>
 
-			<?php if ( $text ) : ?>
-				<div class="c-quem-somos__text"><?php echo ca3_rich_text( $text ); ?></div>
-			<?php endif; ?>
+				<?php if ( $text ) : ?>
+					<div class="c-quem-somos__text"><?php echo ca3_rich_text( $text ); ?></div>
+				<?php endif; ?>
+			</div>
 		</div>
 	</div>
 

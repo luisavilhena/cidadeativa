@@ -147,6 +147,16 @@
    pressionado no roxo e o hover no amarelo.
    -------------------------------------------------------------------------- */
 
+/* Cor livre (campo "Cor da página" do programa): o HTML traz a classe
+   "has-program" e style="--program-main: #hex". Os outros tons saem dela:
+   hover 25% mais escuro (a mesma diferença do vermelho → vermelho-hover). */
+.has-program {
+	--program-hover: color-mix(in srgb, var(--program-main) 75%, #000);
+	--program-pressed: color-mix(in srgb, var(--program-main) 55%, #000);
+	--program-focus: color-mix(in srgb, var(--program-main) 25%, #fff);
+	--program-accent: var(--program-hover);
+}
+
 .has-program-azul     { --program-main: var(--color-azul);     --program-hover: var(--color-azul-hover);     --program-accent: var(--color-azul-pressed); }
 .has-program-amarelo  { --program-main: var(--color-amarelo);  --program-hover: var(--color-amarelo-hover);  --program-accent: var(--color-amarelo-hover); }
 .has-program-verde    { --program-main: var(--color-verde);    --program-hover: var(--color-verde-hover);    --program-accent: var(--color-verde-hover); }

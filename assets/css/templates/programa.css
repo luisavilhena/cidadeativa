@@ -66,14 +66,8 @@
 }
 
 /* Cor do "Ação" e do ">" escolhida na página (campo "Cor do rótulo…") */
-.has-accent-vermelho     { --programa-accent: var(--color-vermelho); }
-.has-accent-verde-escuro { --programa-accent: var(--color-verde-escuro); }
-.has-accent-branco       { --programa-accent: var(--color-branco); }
-.has-accent-azul-escuro  { --programa-accent: var(--color-azul-escuro); }
-.has-accent-laranja      { --programa-accent: var(--color-laranja); }
-.has-accent-rosa         { --programa-accent: var(--color-rosa); }
-.has-accent-verde        { --programa-accent: var(--color-verde); }
-.has-accent-amarelo      { --programa-accent: var(--color-amarelo); }
+.has-accent-branco { --programa-accent: var(--color-branco); }
+.has-accent-preto  { --programa-accent: #000; }
 
 .c-programa__title {
 	max-width: 560px;

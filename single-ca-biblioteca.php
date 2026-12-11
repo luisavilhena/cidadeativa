@@ -71,12 +71,7 @@ while ( have_posts() ) :
 					<h2 class="c-acervo-item__links-title"><?php echo esc_html( ca3_acervo_item_text( 'links_title' ) ); ?></h2>
 					<ul class="c-acervo-item__links-list">
 						<?php foreach ( $data['links'] as $link ) : ?>
-							<li>
-								<a class="c-link-card" href="<?php echo esc_url( $link['url'] ); ?>">
-									<span class="c-link-card__text"><?php echo esc_html( $link['text'] ); ?></span>
-									<?php echo ca3_icon( 'link-arrow', 'c-link-card__icon' ); ?>
-								</a>
-							</li>
+							<li><a href="<?php echo esc_url( $link['url'] ); ?>"><?php echo esc_html( $link['text'] ); ?></a></li>
 						<?php endforeach; ?>
 					</ul>
 				</section>

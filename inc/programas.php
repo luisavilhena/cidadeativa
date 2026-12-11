@@ -38,47 +38,84 @@ function ca3_program_root( $post_id ) {
 }
 
 /**
- * Cores disponíveis para os programas (famílias de cor do Figma).
+ * Cores sugeridas na paleta do campo "Cor da página" (famílias de cor do
+ * Figma). A pessoa pode escolher qualquer outra.
  */
-function ca3_program_color_options() {
+function ca3_program_color_palette() {
 	return array(
-		'azul'     => __( 'Roxo (azul)', 'cidade-ativa-3' ),
-		'amarelo'  => __( 'Amarelo', 'cidade-ativa-3' ),
-		'verde'    => __( 'Verde', 'cidade-ativa-3' ),
-		'rosa'     => __( 'Rosa', 'cidade-ativa-3' ),
-		'laranja'  => __( 'Laranja', 'cidade-ativa-3' ),
-		'vermelho' => __( 'Vermelho', 'cidade-ativa-3' ),
+		'azul'     => '#c5c7e4',
+		'amarelo'  => '#fdba15',
+		'verde'    => '#58b947',
+		'rosa'     => '#ef58a0',
+		'laranja'  => '#f36c21',
+		'vermelho' => '#ef4656',
 	);
 }
 
 /**
- * Cor da iniciativa: a própria ou, se vazia, a do programa.
+ * Converte o valor salvo em cor hex. Aceita os nomes antigos (ex.: "azul"),
+ * de quando o campo era uma lista de cores.
  */
-function ca3_program_color( $post_id ) {
-	$options = ca3_program_color_options();
-	$color   = ca3_program_field( $post_id, 'color' );
+function ca3_program_color_hex( $value ) {
+	$palette = ca3_program_color_palette();
 
-	if ( ! $color || ! isset( $options[ $color ] ) ) {
-		$root  = ca3_program_root( $post_id );
-		$color = $root !== (int) $post_id ? ca3_program_field( $root, 'color' ) : '';
+	if ( isset( $palette[ $value ] ) ) {
+		return $palette[ $value ];
 	}
 
-	return isset( $options[ $color ] ) ? $color : 'azul';
+	return sanitize_hex_color( $value ) ? strtolower( $value ) : '';
 }
 
 /**
- * Cores para o rótulo "Ação" e o ">" do caminho (contraste com a capa).
+ * Cor da iniciativa (hex): a própria ou, se vazia, a do programa.
+ */
+function ca3_program_color( $post_id ) {
+	$color = ca3_program_color_hex( ca3_program_field( $post_id, 'color' ) );
+
+	if ( ! $color ) {
+		$root  = ca3_program_root( $post_id );
+		$color = $root !== (int) $post_id ? ca3_program_color_hex( ca3_program_field( $root, 'color' ) ) : '';
+	}
+
+	return $color ? $color : ca3_program_color_palette()['azul'];
+}
+
+/**
+ * Estilo com a cor do programa (--program-main), para usar junto com a
+ * classe "has-program". Os tons de hover e pressionado saem dela no CSS
+ * (layout.css).
+ */
+function ca3_program_color_style( $post_id ) {
+	return '--program-main: ' . ca3_program_color( $post_id ) . ';';
+}
+
+/**
+ * Converte uma vez os valores antigos do campo "Cor da página" (nomes como
+ * "azul") para hex, para o seletor de cor do admin mostrá-los certo.
+ */
+function ca3_migrate_program_colors() {
+	if ( get_option( 'ca3_prog_color_hex_migrated' ) ) {
+		return;
+	}
+
+	global $wpdb;
+	foreach ( ca3_program_color_palette() as $name => $hex ) {
+		$wpdb->update( $wpdb->postmeta, array( 'meta_value' => $hex ), array( 'meta_key' => '_ca3_prog_color', 'meta_value' => $name ) );
+	}
+
+	update_option( 'ca3_prog_color_hex_migrated', 1 );
+}
+add_action( 'admin_init', 'ca3_migrate_program_colors' );
+
+/**
+ * Cores para o rótulo "Ação" e o ">" do caminho (contraste com a capa),
+ * além do padrão vermelho (#ef4656). Valores antigos (ex.: "laranja")
+ * voltam ao padrão.
  */
 function ca3_program_accent_options() {
 	return array(
-		'vermelho'     => __( 'Vermelho', 'cidade-ativa-3' ),
-		'verde-escuro' => __( 'Verde-escuro (cor do texto)', 'cidade-ativa-3' ),
-		'branco'       => __( 'Branco', 'cidade-ativa-3' ),
-		'azul-escuro'  => __( 'Azul-escuro', 'cidade-ativa-3' ),
-		'laranja'      => __( 'Laranja', 'cidade-ativa-3' ),
-		'rosa'         => __( 'Rosa', 'cidade-ativa-3' ),
-		'verde'        => __( 'Verde', 'cidade-ativa-3' ),
-		'amarelo'      => __( 'Amarelo', 'cidade-ativa-3' ),
+		'branco' => __( 'Branco', 'cidade-ativa-3' ),
+		'preto'  => __( 'Preto', 'cidade-ativa-3' ),
 	);
 }
 

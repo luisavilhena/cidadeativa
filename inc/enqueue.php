@@ -95,7 +95,7 @@ function ca3_enqueue_assets() {
 	);
 	$component_scripts = array(
 		'programas'  => 'carousel',
-		'quem_somos' => 'dialog',
+		'quem_somos' => array( 'dialog', 'quem-somos' ),
 	);
 
 	// Componentes usados na página atual.
@@ -110,9 +110,11 @@ function ca3_enqueue_assets() {
 
 		ca3_enqueue_style( 'ca3-' . $slug, 'assets/css/components/' . $slug . '.css', array( 'ca3-content' ) );
 
-		$script = isset( $component_scripts[ $type ] ) ? $component_scripts[ $type ] : $slug;
-		if ( file_exists( CA3_DIR . '/assets/js/' . $script . '.js' ) ) {
-			ca3_enqueue_script( $script );
+		$scripts = isset( $component_scripts[ $type ] ) ? (array) $component_scripts[ $type ] : array( $slug );
+		foreach ( $scripts as $script ) {
+			if ( file_exists( CA3_DIR . '/assets/js/' . $script . '.js' ) ) {
+				ca3_enqueue_script( $script );
+			}
 		}
 	}
 }

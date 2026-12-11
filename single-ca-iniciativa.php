@@ -12,7 +12,6 @@ while ( have_posts() ) :
 	the_post();
 
 	$post_id    = get_the_ID();
-	$color      = ca3_program_color( $post_id );
 	$accent     = ca3_program_accent( $post_id );
 	$data       = ca3_program_cover_data( $post_id );
 	$quote      = ca3_program_field( $post_id, 'quote' );
@@ -24,7 +23,7 @@ while ( have_posts() ) :
 	$crumb_url  = ca3_program_text( 'breadcrumb_url' );
 	$ancestors  = array_reverse( get_post_ancestors( $post_id ) );
 	?>
-	<article class="c-programa has-program-<?php echo esc_attr( $color ); ?><?php echo $accent ? ' has-accent-' . esc_attr( $accent ) : ''; ?>">
+	<article class="c-programa has-program<?php echo $accent ? ' has-accent-' . esc_attr( $accent ) : ''; ?>" style="<?php echo esc_attr( ca3_program_color_style( $post_id ) ); ?>">
 		<header class="c-programa__cover">
 			<div class="c-programa__info">
 				<p class="c-programa__breadcrumb">
@@ -115,7 +114,7 @@ while ( have_posts() ) :
 							<ul class="c-programa__links">
 								<?php foreach ( $actions as $action ) : ?>
 									<li>
-										<a class="c-link-card c-link-card--<?php echo esc_attr( $color ); ?>" href="<?php echo esc_url( get_permalink( $action ) ); ?>">
+										<a class="c-link-card c-link-card--program" href="<?php echo esc_url( get_permalink( $action ) ); ?>">
 											<span class="c-link-card__text"><?php echo esc_html( get_the_title( $action ) ); ?></span>
 											<?php echo ca3_icon( 'link-arrow', 'c-link-card__icon' ); ?>
 										</a>
