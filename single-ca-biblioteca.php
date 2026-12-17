@@ -51,7 +51,10 @@ while ( have_posts() ) :
 							<?php endif; ?>
 
 							<?php if ( $data['ficha'] ) : ?>
-								<p><?php echo esc_html( ca3_acervo_item_text( 'ficha_label' ) ); ?></p>
+								<?php $ficha_label = trim( (string) ca3_acervo_item_text( 'ficha_label' ) ); ?>
+								<?php if ( '' !== $ficha_label ) : ?>
+									<p><?php echo esc_html( $ficha_label ); ?></p>
+								<?php endif; ?>
 								<?php foreach ( $data['ficha'] as $row ) : ?>
 									<p>
 										<?php if ( $row['label'] ) : ?>

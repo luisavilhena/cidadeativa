@@ -30,7 +30,7 @@ Container::make( 'post_meta', __( 'Dados dx colaboradorx', 'cidade-ativa-3' ) )
 			Field::make( 'text', 'facebook_link', __( 'Link para perfil no Facebook', 'cidade-ativa-3' ) ),
 			Field::make( 'text', 'linkedin_link', __( 'Link para perfil no LinkedIn', 'cidade-ativa-3' ) ),
 			Field::make( 'text', 'instagram_link', __( 'Link para perfil no Instagram', 'cidade-ativa-3' ) ),
-			Field::make( 'association', 'iniciativas', __( 'Iniciativas em que colaborou', 'cidade-ativa-3' ) )
+			Field::make( 'association', 'iniciativas', __( 'Programas em que colaborou', 'cidade-ativa-3' ) )
 				->set_types(
 					array(
 						array(

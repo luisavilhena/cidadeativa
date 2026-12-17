@@ -6,7 +6,7 @@
  * é lida do texto antigo do post, que segue este padrão:
  *   <iframe> (vídeo) ou <img> (capa)
  *   <p>descrição...</p>
- *   <p>Mês/ano de publicação: julho/2020</p>
+ *   <p>Mês/ano de publicação: julho/2020</p> (ou "Ano de publicação", "Data de publicação")
  *   <p>Ficha técnica:</p>
  *   <p>Autores: ...</p>
  *   [create_button link="..." text="download"]
@@ -114,7 +114,7 @@ function ca3_acervo_parse_legacy_content( $content ) {
 	foreach ( iterator_to_array( $xpath->query( '//p' ) ) as $paragraph ) {
 		$text = trim( preg_replace( '/\s+/u', ' ', $paragraph->textContent ) );
 
-		if ( preg_match( '/^m[êe]s\s*\/\s*ano de publica[çc][ãa]o\s*:?\s*(.*)$/iu', $text, $match ) ) {
+		if ( preg_match( '/^(?:(?:m[êe]s\s*(?:\/|e)\s*)?ano|data)\s+de\s+publica[çc][ãa]o\s*:?\s*(.*)$/iu', $text, $match ) ) {
 			$data['date'] = trim( $match[1] );
 			$remove( $paragraph );
 			continue;

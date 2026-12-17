@@ -122,7 +122,7 @@
 .c-acervo-item__info {
 	margin-top: 20px;                          /* Figma: uma linha em branco */
 	color: var(--color-preta);
-	font-weight: var(--font-weight-bold);
+	font-weight: var(--font-weight-regular);   /* títulos em regular */
 }
 
 .c-acervo-item__info strong {
@@ -130,7 +130,7 @@
 }
 
 .c-acervo-item__ficha-value {
-	font-size: 18px;
+	font-size: 16px;
 }
 
 /* --------------------------------------------------------------------------

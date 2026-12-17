@@ -1,6 +1,6 @@
 <?php
 /**
- * Textos fixos das páginas de programa (menu Iniciativas → Textos da página do programa).
+ * Textos fixos das páginas de programa (menu Programas → Textos da página do programa).
  *
  * @package cidade-ativa-3
  */

@@ -15,7 +15,7 @@
  */
 
 /**
- * Lê um texto fixo das páginas de programa (Iniciativas → Textos da página do programa).
+ * Lê um texto fixo das páginas de programa (Programas → Textos da página do programa).
  */
 function ca3_program_text( $name ) {
 	return function_exists( 'carbon_get_theme_option' ) ? carbon_get_theme_option( 'ca3_program_' . $name ) : '';
